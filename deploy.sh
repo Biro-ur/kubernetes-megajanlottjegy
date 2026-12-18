@@ -16,7 +16,7 @@ fi
 
 if helm status "$RELEASE" -n "$NAMESPACE" > /dev/null 2>&1; then
   echo "Release '$RELEASE' exists -> upgrading"
-  helm upgrade "$RELEASE" "$CHART" -n "$NAMESPACE" "$@"
+  helm upgrade "$RELEASE" "$CHART" -n "$NAMESPACE" --force-conflicts "$@"
 else
   echo "Release '$RELEASE' not found -> installing"
   helm install "$RELEASE" "$CHART" -n "$NAMESPACE" --create-namespace "$@"
