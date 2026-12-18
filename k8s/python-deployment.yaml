@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: python-backend
-          image: lvtars/megajanlottjegy:1.0
+          image: lvtars/megajanlottjegy:2.0
           ports:
             - containerPort: 5000
           env:
