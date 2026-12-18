@@ -6,12 +6,12 @@ from flask import Flask, jsonify, request
 from concurrent.futures import ThreadPoolExecutor
 
 app = Flask(__name__)
-VERSION = "1.0"
+VERSION = "2.0"
 
 
 @app.route("/api/message")
 def message():
-    return jsonify(message="Hello from Python!", application="Kubernetes homework")
+    return jsonify(message="Hello from Python! (version 2.0)", application="Kubernetes homework")
 
 
 @app.route("/api/info")

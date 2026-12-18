@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ba64fchw
+description: Kubernetes homework - Nginx frontend, Python backend, load generator, HPA
+type: application
+version: 1.0.0
+appVersion: "1.0"
