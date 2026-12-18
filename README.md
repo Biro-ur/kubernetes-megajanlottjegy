@@ -161,7 +161,25 @@ A törölt pod helyett új pod jött létre, a másik végig futott, így a back
 
 Az új Nginx pod 3 másodperc alatt elindult, és az oldal újra elérhető lett.
 
-A 7.3-as kérdésekre (Deployment, ReplicaSet, Service szerepe stb.) a repó README.txt fájljában válaszoltam.
+**Mi a Deployment szerepe?**
+
+Leírja, hogy melyik image fusson, hány replikában és milyen beállításokkal. A podokat ReplicaSeteken keresztül kezeli, és új verziónál új ReplicaSetet hoz létre, amire fokozatosan átteszi a podokat (rolling update).
+
+**Mi a ReplicaSet szerepe?**
+
+Gondoskodik arról, hogy mindig a kívánt számú pod fusson. Ha kevesebb van, újat indít, ha több, töröl.
+
+**Mi a Service szerepe?**
+
+A podok minden indításkor új nevet és IP-t kapnak. A Service állandó IP-t és DNS-nevet ad nekik (pl. python-backend), és elosztja köztük a forgalmat. A ClusterIP csak a klaszteren belül érhető el, a NodePort kívülről is.
+
+**Miért nem rontja el véglegesen az alkalmazást egy pod törlése?**
+
+Mert a kívánt állapot a Deploymentben és a ReplicaSetben van, nem a podban. A ReplicaSet észreveszi, hogy hiányzik egy pod, és újat indít, közben a többi replika kiszolgálja a kéréseket.
+
+**Mi történik a HPA replikaszámával, ha törlünk egy Python podot?**
+
+Semmi. A replikaszám a Deploymentben marad, a ReplicaSet csak pótolja a hiányzó podot. Nálam a HPA végig 2 replikát mutatott.
 
 ## 9. Helm
 
